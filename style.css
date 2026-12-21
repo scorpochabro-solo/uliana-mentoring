@@ -241,9 +241,13 @@ html:not(.enhanced) .rail { display: none }
 html:not(.enhanced) .stage { position: relative; height: auto }
 html:not(.enhanced) .scene { display: block; position: relative; height: var(--frame) }
 html:not(.enhanced) .world { background: linear-gradient(#0b070659,#080608c7), var(--still) center/cover; pointer-events: auto }
-html:not(.enhanced) .iron { --still: url("assets/photos/strength.webp") }
+html:not(.enhanced) .iron { --still: url("assets/art/basalt.webp") }
 html:not(.enhanced) .ruby { --still: url("assets/photos/balance.webp") }
-html:not(.enhanced) .moon { --still: url("assets/art/tidal.webp") }
+html:not(.enhanced) .balance { --still: url("assets/art/aurora.webp") }
+html:not(.enhanced) .objects :is([data-art="weight"],[data-art="orchid"],[data-art="disc"]) {
+  visibility: visible; left: 85%; top: 50%; width: min(25vw,51svh); transform: translate(-50%,-50%);
+}
+html:not(.enhanced) .objects [data-art="disc"] { left: 14%; width: min(14vw,29svh); transform: translate(-50%,-50%) rotate(16deg) }
 html:not(.enhanced) .world .action { pointer-events: auto }
 
 /* A single canvas blends the three horizons. Images remain available without GPU support. */
@@ -255,17 +259,18 @@ html:not(.enhanced) .world .action { pointer-events: auto }
 .horizon, .backdrops { z-index: 1 }
 .backdrops div { overflow: hidden; opacity: 0; background: #070b15 }
 .backdrops div:first-child img { object-position: 66% 50% }
-.backdrops div:last-child img { object-position: 67% 50%; transform-origin: 12% 90% }
+.backdrops div:last-child img { object-position: 74% 50% }
 .backdrops div::after {
   content: "";
   background: linear-gradient(#06050589,transparent 25%,#07040430 55%,#0503029e),
               radial-gradient(ellipse at 50% 58%,#0a04059e,transparent 64%);
 }
+.backdrops div:last-child::after { box-shadow: inset 0 11svh 10svh -7svh #01091caa }
 .atmosphere { z-index: 2 }
 .world { z-index: 3; overflow: visible; text-align: center; pointer-events: none }
 .iron { --accent: #ffce95 }
 .ruby { --accent: #ffc0a3 }
-.moon { --accent: #c9e6ff }
+.balance { --accent: #c9e6ff }
 .stardust { z-index: 5 }
 .world.active .action { pointer-events: auto }
 .objects img, .drift img {
@@ -284,7 +289,7 @@ html:not(.enhanced) .world .action { pointer-events: auto }
   font-weight: 350; margin: 0 .035em 0 -.03em; letter-spacing: -.033em;
   line-height: .96; color: #fffbf6; white-space: nowrap;
 }
-.moon .chapter h2 { font-size: min(12.45vw,27svh) }
+.balance .chapter h2 { font-size: min(12.45vw,27svh) }
 .ruby .chapter h2 { letter-spacing: -.012em }
 .chapter .label {
   margin-bottom: min(2.4svh,2.4vw);
@@ -308,27 +313,29 @@ body[data-scene="3"] .rail, body[data-scene="3"] .masthead:not(.compact) { --acc
 @media (max-aspect-ratio: 9/10), (max-width: 600px) and (orientation: portrait) {
   .chapter { inset: auto 0 calc(var(--rail) + 4svh); padding: 0 var(--gutter) }
   .chapter h2 { font-size: min(31.3vw,16svh); line-height: .98 }
-  .moon .chapter h2 { font-size: min(21.3vw,15svh) }
+  .balance .chapter h2 { font-size: min(21.3vw,15svh) }
   .chapter .lead { max-width: min(25em,100%); font-size: clamp(15px,3.8vw,22px); line-height: 1.48; margin-block: 2.45svh 1.75svh }
   .chapter .label { font-size: clamp(10px,2.6vw,15px); margin-bottom: 1.85svh; letter-spacing: .23em }
-  .backdrops div:last-child img { height: 66%; transform-origin: 50% 50%; mask-image: linear-gradient(#000 84%,transparent) }
+  .backdrops div:last-child img { height: 77%; object-position: 91% 50%; mask-image: linear-gradient(#000 78%,transparent) }
+  html:not(.enhanced) .objects :is([data-art="weight"],[data-art="orchid"]) { left: 53%; top: 27%; width: min(50vw,28svh) }
+  html:not(.enhanced) .objects [data-art="disc"] { left: 13%; top: 36%; width: min(18vw,10svh) }
   .backdrops div::after { background: linear-gradient(#0006,transparent 25%,#0003 39%,#080304cf 75%,#060609b3) }
 }
 @media (max-height: 720px) and (orientation: portrait) {
   .chapter { bottom: calc(var(--rail) + 2.2svh) }
   .chapter .lead { font-size: clamp(14px,3.75vw,16px); margin-block: 1.9svh .9svh }
   .chapter h2 { font-size: min(29vw,14svh) }
-  .moon .chapter h2 { font-size: min(21.3vw,13.4svh) }
+  .balance .chapter h2 { font-size: min(21.3vw,13.4svh) }
   .chapter .action { min-height: 42px; padding-block: 10px }
 }
 @media (max-height: 600px) and (orientation: landscape) {
-  .chapter h2, .moon .chapter h2 { font-size: min(13.2vw,22svh) }
+  .chapter h2, .balance .chapter h2 { font-size: min(13.2vw,22svh) }
   .chapter .lead { margin-block: 2svh 1svh; font-size: 14px; max-width: min(28em,54vw); line-height: 1.35 }
   .chapter .label { margin-bottom: 1svh; font-size: 10px }
   .chapter .action { padding-block: 8px; min-height: 36px; font-size: 10px }
 }
 @media (max-height: 365px) and (orientation: landscape) {
-  .chapter h2, .moon .chapter h2 { font-size: 18svh }
+  .chapter h2, .balance .chapter h2 { font-size: 18svh }
   .chapter .lead { font-size: 13px }
 }
 /* Editorial sections */
@@ -417,14 +424,8 @@ details p a { color: var(--accent); text-decoration: underline; text-underline-o
 .faq { background: linear-gradient(150deg,#231f1a,#171512 54%,#13110e); border-top: 1px solid #ffe6c521 }
 .faq .section-head { align-self: start; position: sticky; top: clamp(100px,18svh,230px) }
 .questions summary { font-size: clamp(21px,1.68vw,38px); padding-block: 1.25em }
-/* A single reflecting surface is shared by the quotation and the invitation. */
-.closing { position: relative; overflow: clip; background: #080705; isolation: isolate; --pool: max(100dvh,500px) }
-.pool {
-  position: sticky; top: 0; width: 100%; height: var(--pool); margin-bottom: calc(-1 * var(--pool));
-  overflow: hidden; z-index: -1; pointer-events: none;
-}
-.water, .reflection, .amber, .lake { position: absolute; inset: 0; width: 100%; height: 100% }
-.water { object-position: 70% 50%; mask-image: linear-gradient(90deg,#0002 8%,#000 82%) }
+.closing { position: relative; overflow: clip; background: #080705; isolation: isolate }
+.reflection, .amber, .lake { position: absolute; inset: 0; width: 100%; height: 100% }
 .jewel {
   position: absolute; z-index: -1; pointer-events: none; right: 0; top: 0;
   width: min(100%,194svh); height: 100%;
@@ -436,11 +437,12 @@ details p a { color: var(--accent); text-decoration: underline; text-underline-o
 .reflection.lit { visibility: visible }
 .jewel:has(.reflection.lit) .amber { visibility: hidden }
 .statement {
-  min-height: var(--pool); margin: 0; position: relative; display: flex;
-  padding: clamp(100px,13svh,150px) 7vw; flex-direction: column; justify-content: center;
-  font: 500 clamp(40px,5.25vw,122px)/1.055 "Cormorant Garamond",Georgia,serif;
+  min-height: max(92dvh,360px); margin: 0; position: relative; display: flex;
+  padding: clamp(100px,13svh,150px) 7vw clamp(60px,8svh,120px);
+  flex-direction: column; justify-content: center;
+  font: 500 clamp(40px,5.7vw,122px)/1.08 "Cormorant Garamond",Georgia,serif;
   letter-spacing: -.026em; max-width: none; text-align: center;
-  color: #fffaf3; text-shadow: 0 2px 25px #000b; text-wrap: balance;
+  color: #fffaf3; text-wrap: balance;
 }
 .statement span { display: block; max-width: 16.4em; margin-inline: auto }
 .statement span + span { font-style: italic; color: #efbe8c }
@@ -520,15 +522,13 @@ footer .brand { width: 48px }
     --drop-top: clamp(-26px,calc(276px - 34svh),65px);
     min-height: 78svh;
   }
-  .water { object-position: 100% center; height: 64%; top: 4%; mask-image: linear-gradient(0deg,transparent 1%,#0004 22%,#000 57%,transparent) }
   .jewel {
     width: auto; height: var(--drop-height); top: var(--drop-top); aspect-ratio: 1672 / 941;
     left: 50%; right: auto; transform: translateX(-75.25%);
     mask-image: radial-gradient(ellipse 25% 55% at 75.25% 49%, #000 53%, transparent 99%);
   }
   .amber, .reflection { mask-image: linear-gradient(transparent, #000 14%, #000 64%, transparent 82%) }
-  .statement { font-size: clamp(31px,8.5vw,58px); padding-inline: var(--gutter) }
-  .statement span { text-wrap: balance }
+  .statement { font-size: clamp(28px,8.75vw,62px); padding-inline: var(--gutter) }
   .statement cite { margin-top: 1.21em; font-size: clamp(29px,7vw,46px) }
   .contact { align-items: end; padding-top: calc(var(--drop-top) + .84 * var(--drop-height)); padding-bottom: clamp(36px,9svh,115px) }
   .contact p:not(.label) { color: var(--ink) }
@@ -643,7 +643,6 @@ footer .brand { width: 48px }
   .contact .label { font-size: 10px; margin-bottom: 12px }
   .contact p:not(.label) { font-size: 14px; max-width: min(29em, 61vw); line-height: 1.4 }
   .contact .action { margin-top: 9px; font-size: 11px }
-  .water { object-position: 70% 50%; height: 100%; top: 0; mask-image: linear-gradient(90deg,#0002 8%,#000 82%) }
   .amber, .reflection { mask-image: linear-gradient(90deg, transparent, #000 14%) }
   .jewel { top: 0; left: auto; right: 0; width: min(100%,195svh); height: 100%; transform: none; aspect-ratio: auto; mask-image: linear-gradient(transparent, #000 15%, #000 86%, transparent) }
   .statement { padding-block: 70px 32px; font-size: clamp(24px, 6.7svh,36px) }

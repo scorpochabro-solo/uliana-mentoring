@@ -26,12 +26,12 @@ function createHorizon(canvas, plates, invalidate) {
       bool berry = id > 1.5 && id < 2.5;
       vec2 fit = vec2(size.x / size.y * (941.0 / 1672.0), 1.0);
       fit /= max(fit.x, fit.y);
-      vec2 focal = vec2(berry ? 0.51 : (lava ? 0.64 : 0.665), 0.50);
+      vec2 focal = vec2(berry ? 0.51 : (lava ? .64 : mix(.74,.912,portrait)), 0.50);
       vec2 p = (st - 0.5) * fit / zoom + mix(focal, vec2(.5), fit);
       if (id > 2.5) {
-        vec2 moon = mix(vec2(.852,.31), vec2(.55,.28), portrait);
-        p = (st-moon)*fit / (zoom*mix(1.31,1.,portrait)) + vec2(.673,.475);
-        if (p.y>.73) p.y = .73+.265*(1.-exp(-3.78*(p.y-.73)));
+        // Keep the shoreline below the flower and retain the bend of the aurora on narrow screens.
+        p.y = (st.y - mix(.65,.505,portrait))*fit.y/zoom + .665;
+        if (p.y>.79) p.y = .79+.206*(1.-exp(-4.85*(p.y-.79)));
       }
       p += eye * vec2(.009,.007) + vec2(.003 * sin(t*.16), .002 * cos(t*.24));
       float flash = 0.0;
@@ -41,15 +41,22 @@ function createHorizon(canvas, plates, invalidate) {
         p.xy += vec2(.003, .005) * stream;
         flash = .07 * sin(p.x*7.0 + p.y*3.1 - t*1.1);
       } else {
-        float y = p.y - (lava ? .626 : .718);
+        float y = p.y - (lava ? .626 : .665);
         if (y > 0.0) {
           float turbulence = noise(vec2(p.x*33.0+t*.32, p.y*460.0+t*4.8))-.5;
           float ripple = sin(147.0*y - t*2.15 + p.x*15.0 + turbulence*4.6);
           p.y += y*(.009*ripple + turbulence*.026);
           p.x += turbulence*.012*smoothstep(0.0, .08, y);
           flash = .16 * ripple * smoothstep(0.0,.08,y);
-        } else {
+        } else if (lava) {
           p.x += sin(t*.084)*.013*smoothstep(.22,.6,-y);
+        } else {
+          // A slow sweep of light along the curtain, fading out above the peaks.
+          float sky = smoothstep(.10,.31,-y);
+          float fold = sin(p.x*10.0 - t*.43 + p.y*3.0);
+          float glow = sin(p.x*22.0 + p.y*4.0 - t*.78);
+          p += vec2(.011*fold, .015*fold+.005*glow)*sky;
+          flash = (.15*glow+.12*fold)*sky;
         }
       }
       vec3 color = texture2D(source, p).rgb * (1.0 + flash);
@@ -58,7 +65,8 @@ function createHorizon(canvas, plates, invalidate) {
       float letters = 1.0 - smoothstep(.08,.47,length(center*vec2(1.34,.83)));
       float shade = mix(letters, smoothstep(.32,.68,st.y),portrait);
       float dim = (1.0-.54*vignette) * (1.0 - shade * mix(berry ? .71 : .60, .85, portrait));
-      dim *= .69 + .31*smoothstep(.0,.215,st.y);
+      dim *= id > 2.5 ? .32 + .68*smoothstep(.03,.207,st.y)
+                      : .69 + .31*smoothstep(.0,.215,st.y);
       dim *= 1.0 - .41*smoothstep(.74, 1.02, st.y);
       return vec4(color*dim, 1.0);
     }
@@ -87,11 +95,11 @@ function createHorizon(canvas, plates, invalidate) {
         field -= .15*smoothstep(.72,1.0,cut);
       }
       if (world > 1.5) {
-        // A silver crescent rises from below the horizon.
-        vec2 moon = (uv - vec2(.62,1.35))*size/length(size);
+        // The cool wave rises from below the horizon.
+        vec2 wave = (uv - vec2(.62,1.35))*size/length(size);
         float start = .35*size.y/length(size);
         float end = length(vec2(.63,1.35)*size)/length(size);
-        field = length(moon)-mix(start-.08,end+.09,cut) + shape*.58;
+        field = length(wave)-mix(start-.08,end+.09,cut) + shape*.58;
       }
       float d = abs(field);
       float activity = smoothstep(.0,.10,cut)*(1.0-smoothstep(.89,1.0,cut));

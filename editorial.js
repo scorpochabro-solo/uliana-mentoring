@@ -9,9 +9,7 @@ function createEditorial(invalidate) {
   const topics = [...document.querySelectorAll('.topics details')];
   const sculpture = createSculpture(instrument,invalidate);
   const statement = document.querySelector('.statement');
-  const quote = [...statement.querySelectorAll('span')];
-  const pool = document.querySelector('.pool');
-  const water = pool.querySelector('.water');
+  const quote = [...statement.children];
   const liquid = createLiquid(document.querySelector('.jewel'),invalidate);
   const guide = document.querySelector('.syllabus');
   let active = 0, turn = 0, angle = 0, lastChoice = 0, lastTime = 0;
@@ -107,26 +105,22 @@ function createEditorial(invalidate) {
     painted = true;
   }
 
-  function poolFrame(y,time,dt,still) {
-    const focus = ease(quoteTop - h*.35, quoteTop+quoteHeight*.14, y);
+  function closingFrame(y,dt,still) {
     const away = ease(quoteTop + quoteHeight*.1,contactTop - h*.08,y);
     const show = ease(contactTop-h*.9,contactTop-h*.21,y);
     if (!still) {
       for (let i=0; i<quote.length; ++i) {
-        const start = quoteTop-h*(.77-i*.19);
-        const arrive = ease(start,start+.49*h,y);
+        const start = quoteTop-h*(.80-i*.17);
+        const arrive = ease(start,start+.45*h,y);
         quote[i].style.opacity = arrive;
-        quote[i].style.transform = 'translateY('+((1-arrive)*45)+'px) scale('+(1+.15*away)+')';
+        quote[i].style.transform = 'translateY('+((1-arrive)*45)+'px) scale('+(1+.045*away)+')';
       }
       statement.style.opacity = 1-away;
     } else {
       statement.style.opacity = '';
       quote.forEach(line=>line.removeAttribute('style'));
     }
-    water.style.opacity = .44*(1-show);
-    water.style.transform = still ? '' : 'scale('+(1+(1-show)*.32+.015*focus*Math.sin(time*.49))+')';
-    const live = liquid.draw(show,dt,still);
-    return show<1 || live;
+    return liquid.draw(show,dt,still);
   }
 
   function draw(y,travel,time,still) {
@@ -141,7 +135,7 @@ function createEditorial(invalidate) {
       sculpture(wheelSize,time,angle,still ? .5 : (y-guideTop)/h,items[active],wheelArt[active],lift);
     }
     const bottom = y+h>quoteTop;
-    const closing = bottom && poolFrame(y,time,dt,still);
+    const closing = bottom && closingFrame(y,dt,still);
     return !still && (middle || closing);
   }
   return {size,draw};
