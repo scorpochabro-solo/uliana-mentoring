@@ -9,7 +9,8 @@ function createEditorial(invalidate) {
   const topics = [...document.querySelectorAll('.topics details')];
   const sculpture = createSculpture(instrument,invalidate);
   const statement = document.querySelector('.statement');
-  const quote = [...statement.children];
+  const quote = statement.querySelectorAll('p, .quote-word, figcaption');
+  const drops = statement.querySelector('.quote-drops');
   const liquid = createLiquid(document.querySelector('.jewel'),invalidate);
   const guide = document.querySelector('.syllabus');
   let active = 0, turn = 0, angle = 0, lastChoice = 0, lastTime = 0;
@@ -109,8 +110,11 @@ function createEditorial(invalidate) {
     const away = ease(quoteTop + quoteHeight*.1,contactTop - h*.08,y);
     const show = ease(contactTop-h*.9,contactTop-h*.21,y);
     if (!still) {
+      // Settle the composition when it fits below the fixed navigation.
+      const settled = Math.min(quoteTop,contactTop-h);
+      drops.style.setProperty('--drift', (limit((y-settled)/h,-1,1)*h*.09)+'px');
       for (let i=0; i<quote.length; ++i) {
-        const start = quoteTop-h*(.80-i*.17);
+        const start = settled-h*(.80-i*.17);
         const arrive = ease(start,start+.45*h,y);
         quote[i].style.opacity = arrive;
         quote[i].style.transform = 'translateY('+((1-arrive)*45)+'px) scale('+(1+.045*away)+')';
@@ -118,6 +122,7 @@ function createEditorial(invalidate) {
       statement.style.opacity = 1-away;
     } else {
       statement.style.opacity = '';
+      drops.style.removeProperty('--drift');
       quote.forEach(line=>line.removeAttribute('style'));
     }
     return liquid.draw(show,dt,still);

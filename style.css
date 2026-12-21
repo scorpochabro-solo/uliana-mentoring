@@ -60,22 +60,6 @@
   font-display: swap;
   unicode-range: U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-@font-face {
-  font-family: "Great Vibes";
-  src: url("assets/fonts/pen-cyrillic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
-}
-@font-face {
-  font-family: "Great Vibes";
-  src: url("assets/fonts/pen-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
 :root {
   --bg: #131211;
   --ink: #fffaf3;
@@ -84,6 +68,7 @@
   --line: #ffffff38;
   --gutter: clamp(24px, 6.25vw, 144px);
   --bar: clamp(84px, 12svh, 136px);
+  --compact-bar: 74px;
   --rail: clamp(104px, 15svh, 178px);
   color-scheme: dark;
 }
@@ -137,7 +122,7 @@ h1, h2 {
 }
 .masthead.compact {
   background: #100f0eef;
-  height: 74px;
+  height: var(--compact-bar);
   backdrop-filter: blur(14px);
 }
 .brand { display: grid; align-items: center; min-height: 48px; width: clamp(56px,4.6vw,86px) }
@@ -437,18 +422,53 @@ details p a { color: var(--accent); text-decoration: underline; text-underline-o
 .reflection.lit { visibility: visible }
 .jewel:has(.reflection.lit) .amber { visibility: hidden }
 .statement {
-  min-height: max(92dvh,360px); margin: 0; position: relative; display: flex;
-  padding: clamp(100px,13svh,150px) 7vw clamp(60px,8svh,120px);
-  flex-direction: column; justify-content: center;
-  font: 500 clamp(40px,5.7vw,122px)/1.08 "Cormorant Garamond",Georgia,serif;
-  letter-spacing: -.026em; max-width: none; text-align: center;
-  color: #fffaf3; text-wrap: balance;
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: max(42vw,calc(100dvh - var(--compact-bar)));
+  scroll-margin-top: var(--compact-bar);
+  display: flex; flex-direction: column; justify-content: center;
+  margin: 0; background: #040302; text-align: center;
+  font-synthesis: none; text-rendering: geometricPrecision;
 }
-.statement span { display: block; max-width: 16.4em; margin-inline: auto }
-.statement span + span { font-style: italic; color: #efbe8c }
-.statement cite {
-  margin-top: 1.28em;
-  font: 400 clamp(32px,3vw,75px)/1.22 "Great Vibes",cursive; letter-spacing: 0;
+.statement blockquote {
+  margin: 0; max-width: none; text-wrap: wrap;
+  font: 360 2.85vw/1.15 Jost, sans-serif;
+  letter-spacing: -.013em; color: #fff9ef;
+  mix-blend-mode: screen;
+}
+.statement br { display: none }
+.quote-word { display: block; width: 68%; margin: 1.1vw auto 1.9vw }
+.quote-word img { height: auto }
+.statement figcaption {
+  position: relative; color: #e6bf92; text-transform: uppercase;
+  font: 500 max(11px,1.14vw)/1.3 "Inter Tight",sans-serif;
+  letter-spacing: .34em; padding-left: .34em;
+}
+.quote-drops {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 2% 83%,#62321455,transparent 26%),
+              radial-gradient(ellipse at 92% 21%,#78421945,transparent 35%);
+}
+.quote-drops i {
+  position: absolute; border-radius: 50%; aspect-ratio: 1.055;
+  background: url("assets/art/amber.webp") no-repeat 79.68% 22.95% / 675% auto;
+  transform: translate(-50%,calc(-50% + var(--drift,0px) * var(--depth,1))) rotate(var(--angle,-24deg));
+  filter: saturate(.58) blur(var(--defocus));
+}
+.quote-drops i:nth-child(1) { left: 1.3%; top: 76%; width: 18vw; --defocus: .74vw; --depth: -1 }
+.quote-drops i:nth-child(2) { left: 12.5%; top: 32%; width: 4.15vw; --defocus: .055vw; --depth: .56 }
+.quote-drops i:nth-child(3) { left: 89%; top: 62%; width: 6vw; --defocus: .035vw; --angle: 18deg }
+.quote-drops i:nth-child(4) { left: 92%; top: 2%; width: 14.5vw; --defocus: .58vw; --depth: -.75 }
+.quote-drops i:nth-child(5) { left: 82.4%; top: 77%; width: 1.5vw; --defocus: .075vw; --depth: .45 }
+@media (max-aspect-ratio: 1/1) {
+  .statement blockquote { font-size: 6.27vw; line-height: 1.23 }
+  .statement br { display: initial }
+  .quote-word { width: 97%; margin: 5vw auto 8vw }
+  .statement figcaption { font-size: max(11px,2.7vw); letter-spacing: .29em; padding-left: .29em }
+  .quote-drops i:nth-child(1) { width: 41vw; top: 88%; left: 4%; --defocus: 1.3vw }
+  .quote-drops i:nth-child(2) { width: 10vw; top: 19%; left: 21% }
+  .quote-drops i:nth-child(3) { width: 15vw; top: 78%; left: 81% }
+  .quote-drops i:nth-child(4) { width: 35vw; top: 7%; left: 94%; --defocus: 1.3vw }
+  .quote-drops i:nth-child(5) { width: 4vw; top: 84%; left: 68% }
 }
 .contact { min-height: max(85svh,520px); isolation: isolate; display: grid; align-items: center; position: relative }
 .contact p:not(.label) { max-width: 26em }
@@ -470,7 +490,7 @@ footer .brand { width: 48px }
 @media (max-width: 960px), (max-aspect-ratio: 9/10), (max-height: 500px) {
   :root { --bar: 78px; --gutter: 6vw; --rail: clamp(80px,11svh,116px) }
   .brand { width: 48px }
-  .masthead.compact { height: 68px }
+  :root { --compact-bar: 68px }
   .enhanced nav {
     position: fixed; inset: 0; z-index: -1;
     height: 100dvh;
@@ -528,8 +548,6 @@ footer .brand { width: 48px }
     mask-image: radial-gradient(ellipse 25% 55% at 75.25% 49%, #000 53%, transparent 99%);
   }
   .amber, .reflection { mask-image: linear-gradient(transparent, #000 14%, #000 64%, transparent 82%) }
-  .statement { font-size: clamp(28px,8.75vw,62px); padding-inline: var(--gutter) }
-  .statement cite { margin-top: 1.21em; font-size: clamp(29px,7vw,46px) }
   .contact { align-items: end; padding-top: calc(var(--drop-top) + .84 * var(--drop-height)); padding-bottom: clamp(36px,9svh,115px) }
   .contact p:not(.label) { color: var(--ink) }
   footer { gap: 16px; padding-block: 17px max(17px,env(safe-area-inset-bottom)) }
@@ -579,7 +597,7 @@ footer .brand { width: 48px }
   .intro picture { width: max(78vw,150svh) }
   .enhanced nav { justify-content: start; padding-top: 62px; gap: 4px }
   .enhanced nav a { font-size: 21px; min-height: 40px }
-  .masthead.compact { height: 54px }
+  :root { --compact-bar: 54px }
 }
 @media (max-height: 370px) and (orientation: landscape) {
   :root { --rail: 54px; --bar: 50px }
@@ -645,8 +663,6 @@ footer .brand { width: 48px }
   .contact .action { margin-top: 9px; font-size: 11px }
   .amber, .reflection { mask-image: linear-gradient(90deg, transparent, #000 14%) }
   .jewel { top: 0; left: auto; right: 0; width: min(100%,195svh); height: 100%; transform: none; aspect-ratio: auto; mask-image: linear-gradient(transparent, #000 15%, #000 86%, transparent) }
-  .statement { padding-block: 70px 32px; font-size: clamp(24px, 6.7svh,36px) }
-  .statement cite { margin-top: .74em; font-size: 24px }
 }
 @media (min-aspect-ratio: 2/1) {
   .journey .rail .down { background: #08070685 }
