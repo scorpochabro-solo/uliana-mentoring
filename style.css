@@ -229,10 +229,10 @@ html:not(.enhanced) .world { background: linear-gradient(#0b070659,#080608c7), v
 html:not(.enhanced) .iron { --still: url("assets/art/basalt.webp") }
 html:not(.enhanced) .ruby { --still: url("assets/photos/balance.webp") }
 html:not(.enhanced) .balance { --still: url("assets/art/aurora.webp") }
-html:not(.enhanced) .objects :is([data-art="weight"],[data-art="orchid"],[data-art="disc"]) {
+html:not(.enhanced) .objects :is([data-art="weight"],[data-art="orchid"],[data-art="weight-light"]) {
   visibility: visible; left: 85%; top: 50%; width: min(25vw,51svh); transform: translate(-50%,-50%);
 }
-html:not(.enhanced) .objects [data-art="disc"] { left: 14%; width: min(14vw,29svh); transform: translate(-50%,-50%) rotate(16deg) }
+html:not(.enhanced) .objects [data-art="weight-light"] { left: 14%; top: 56%; width: min(17.4vw,37svh); transform: translate(-50%,-50%) rotate(9deg) }
 html:not(.enhanced) .world .action { pointer-events: auto }
 
 /* A single canvas blends the three horizons. Images remain available without GPU support. */
@@ -302,8 +302,9 @@ body[data-scene="3"] .rail, body[data-scene="3"] .masthead:not(.compact) { --acc
   .chapter .lead { max-width: min(25em,100%); font-size: clamp(15px,3.8vw,22px); line-height: 1.48; margin-block: 2.45svh 1.75svh }
   .chapter .label { font-size: clamp(10px,2.6vw,15px); margin-bottom: 1.85svh; letter-spacing: .23em }
   .backdrops div:last-child img { height: 77%; object-position: 91% 50%; mask-image: linear-gradient(#000 78%,transparent) }
-  html:not(.enhanced) .objects :is([data-art="weight"],[data-art="orchid"]) { left: 53%; top: 27%; width: min(50vw,28svh) }
-  html:not(.enhanced) .objects [data-art="disc"] { left: 13%; top: 36%; width: min(18vw,10svh) }
+  html:not(.enhanced) .objects [data-art="orchid"] { left: 53%; top: 27%; width: min(50vw,28svh) }
+  html:not(.enhanced) .objects [data-art="weight"] { left: 61%; top: 27%; width: min(51vw,30svh) }
+  html:not(.enhanced) .objects [data-art="weight-light"] { left: 18%; top: 31%; width: min(28vw,16svh) }
   .backdrops div::after { background: linear-gradient(#0006,transparent 25%,#0003 39%,#080304cf 75%,#060609b3) }
 }
 @media (max-height: 720px) and (orientation: portrait) {
