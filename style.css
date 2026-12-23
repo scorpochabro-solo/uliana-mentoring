@@ -476,6 +476,9 @@ details p a { color: var(--accent); text-decoration: underline; text-underline-o
 footer { padding-block: 28px max(28px,env(safe-area-inset-bottom)); gap: 2.5rem; border-top: 1px solid var(--line) }
 footer .brand { width: 48px }
 .handle { font-size: .9em; margin-right: auto; display: inline-flex; align-items: center; min-height: 44px }
+.studio-credit { color: #aaa39a; font-size: 13px; letter-spacing: .015em }
+.studio-credit a { display: inline-block; padding-block: 9px; color: var(--accent) }
+.studio-credit a:hover { color: var(--ink) }
 .top { gap: 1em }
 .top svg { height: 21px; color: var(--accent) }
 
@@ -556,6 +559,10 @@ footer .brand { width: 48px }
   footer .brand { width: 40px }
   .top { gap: 4px; font-size: 11px }
   .top svg { width: 16px }
+}
+@media (max-width: 740px) {
+  footer { flex-wrap: wrap; row-gap: 0 }
+  .studio-credit { order: 1; flex-basis: 100%; text-align: center; font-size: 12px }
 }
 @media (max-aspect-ratio: 9/10), (max-width: 600px) and (orientation: portrait) {
   .story { --frame: max(100dvh, 568px) }
