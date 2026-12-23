@@ -152,6 +152,7 @@
     body.goals = data.getAll('goals');
     body.obstacles = data.getAll('obstacles');
     body.age = Number(body.age);
+    if (data.get('consent') === 'team') body.teamConsent = true;
     body.consent = data.has('consent');
     return body;
   }
