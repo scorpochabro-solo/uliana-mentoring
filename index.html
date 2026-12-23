@@ -7,14 +7,14 @@
   <meta name="description" content="Индивидуальное сопровождение Ульяны Гойхман. Силовые тренировки, питание, повседневная активность и восстановление с учётом ваших целей и графика.">
   <meta name="theme-color" content="#141311">
   <link rel="icon" href="assets/ug.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script defer src="horizon.js?v=3"></script>
   <script defer src="motion.js?v=5"></script>
   <script defer src="sculpture.js"></script>
   <script defer src="liquid.js"></script>
   <script defer src="editorial.js?v=4"></script>
   <script defer src="main.js"></script>
-  <script defer src="application.js?v=6"></script>
+  <script defer src="application.js?v=7"></script>
 </head>
 <body>
   <a class="skip" href="#prices">Перейти к форматам и ценам</a>
@@ -349,17 +349,48 @@
               <label>Как вас зовут?<input name="name" type="text" autocomplete="given-name" placeholder="Ваше имя" required maxlength="70"></label>
               <label>Возраст<input name="age" type="number" min="18" max="120" inputmode="numeric" placeholder="18+" required></label>
             </div>
-            <fieldset class="choices">
-              <legend>Чего вы хотите достичь? <small>Можно выбрать несколько</small></legend>
-              <label><input name="goals" type="checkbox" value="lose">Снизить вес</label>
-              <label><input name="goals" type="checkbox" value="gain">Набрать мышечную массу</label>
-              <label><input name="goals" type="checkbox" value="shape">Улучшить форму</label>
-              <label><input name="goals" type="checkbox" value="nutrition">Наладить питание</label>
-              <label><input name="goals" type="checkbox" value="routine">Выстроить режим</label>
-              <label><input name="goals" type="checkbox" value="energy">Чувствовать себя лучше</label>
-              <label><input name="goals" type="checkbox" value="other">Своя цель</label>
-              <label class="extra" hidden>Опишите цель<input type="text" name="otherGoal" maxlength="160" required disabled></label>
-            </fieldset>
+            <div class="choice-panel">
+              <fieldset class="choices">
+                <legend>Чего вы хотите достичь?</legend>
+                <div class="choice-info"><span>Можно выбрать несколько</span><output>Выбрано 0</output></div>
+                <label class="choice">
+                  <input name="goals" type="checkbox" value="lose">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="4"/><path d="M6.5 8.6A7.7 7.7 0 0 1 17.5 8.6L15 12.1a4.7 4.7 0 0 0-6 0zM12 10.9l1.2-2.2"/></svg>
+                  <span>Снизить вес</span>
+                </label>
+                <label class="choice">
+                  <input name="goals" type="checkbox" value="gain">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><path d="M7.4 11h9.2v2H7.4zM2.4 12H1.5m20.1 0h.9"/><rect x="2.4" y="8.5" width="2.4" height="7" rx=".7"/><rect x="4.8" y="6.4" width="2.6" height="11.2" rx=".65"/><rect x="16.6" y="6.4" width="2.6" height="11.2" rx=".65"/><rect x="19.2" y="8.5" width="2.4" height="7" rx=".7"/></g></svg>
+                  <span>Набрать мышечную массу</span>
+                </label>
+                <label class="choice">
+                  <input name="goals" type="checkbox" value="shape">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 2.4C6.5 5.2 7.5 7 6.7 9.6s-4.1 6.8-2.9 12M18.8 2.4C17.5 5.2 16.5 7 17.3 9.6s4.1 6.8 2.9 12M4.6 14.4c3.4.3 6.1 2.9 7.4 4.7 1.3-1.8 4-4.4 7.4-4.7M12 19.1v2.5M12 10v.9"/></svg>
+                  <span>Улучшить форму</span>
+                </label>
+                <label class="choice">
+                  <input name="goals" type="checkbox" value="nutrition">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8.1C7.2 5.1 3.2 8.4 3.2 13c0 3.2 2.6 8.3 5.3 8.3 1.7 0 2.3-.8 3.5-.8s1.8.8 3.5.8c2.7 0 5.3-5.1 5.3-8.3 0-4.6-4-7.9-8.8-4.9ZM12 8.1c0-2.4-1-4-2.4-5.2M12.1 6.4C12.2 3.6 14.3 2 17.6 2c-.1 2.9-2 4.5-5.5 4.4Z"/></svg>
+                  <span>Наладить питание</span>
+                </label>
+                <label class="choice">
+                  <input name="goals" type="checkbox" value="routine">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 6.5V12l4 2.7"/></svg>
+                  <span>Выстроить режим</span>
+                </label>
+                <label class="choice">
+                  <input name="goals" type="checkbox" value="energy">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.3 11.6C-.5 4.8 7.6.1 12 6.1 16.4.1 24.5 4.8 20.7 11.6M5.3 14.6 12 21l6.7-6.4"/><path d="M3.5 12.3h5l1.8-3.1 3 6.1 1.9-3h5.3"/></svg>
+                  <span>Чувствовать себя лучше</span>
+                </label>
+                <label class="choice choice-wide">
+                  <input name="goals" type="checkbox" value="other">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 10.4A9.1 9.1 0 1 1 13.6 3.1M17 11.6A5.1 5.1 0 1 1 12.4 7M12 12l5.2-5.2m0 0 .1-2.7L20.4 1v2.6H23l-3.1 3.1z"/></svg>
+                  <span>Своя цель</span>
+                </label>
+                <label class="extra" hidden>Опишите цель<input type="text" name="otherGoal" maxlength="160" required disabled></label>
+              </fieldset>
+            </div>
           </section>
           <section class="step" data-title="Ваш опыт" hidden>
             <label data-for="consultation">Какой вопрос хотите разобрать на встрече?
@@ -387,16 +418,43 @@
                 <option value="together">Хочу подобрать режим вместе</option>
               </select>
             </label>
-            <fieldset class="choices">
-              <legend>Что мешает двигаться к цели? <small>Можно выбрать несколько</small></legend>
-              <label><input name="obstacles" type="checkbox" value="consistency">Сложно соблюдать режим</label>
-              <label><input name="obstacles" type="checkbox" value="food">Вопросы к питанию</label>
-              <label><input name="obstacles" type="checkbox" value="results">Не вижу результата</label>
-              <label><input name="obstacles" type="checkbox" value="time">Мало времени</label>
-              <label><input name="obstacles" type="checkbox" value="support">Не хватает поддержки</label>
-              <label><input name="obstacles" type="checkbox" value="other">Другое</label>
-              <label class="extra" hidden>Расскажите подробнее<input name="otherObstacle" type="text" maxlength="160" required disabled></label>
-            </fieldset>
+            <div class="choice-panel">
+              <fieldset class="choices">
+                <legend>Что мешает двигаться к цели?</legend>
+                <div class="choice-info"><span>Можно выбрать несколько</span><output>Выбрано 0</output></div>
+                <label class="choice">
+                  <input name="obstacles" type="checkbox" value="consistency">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M3 9H21M8 3v4m8-4v4M8 15l2.4 2.3 5.2-5"/></svg>
+                  <span>Сложно соблюдать режим</span>
+                </label>
+                <label class="choice">
+                  <input name="obstacles" type="checkbox" value="food">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8.1C7.2 5.1 3.2 8.4 3.2 13c0 3.2 2.6 8.3 5.3 8.3 1.7 0 2.3-.8 3.5-.8s1.8.8 3.5.8c2.7 0 5.3-5.1 5.3-8.3 0-4.6-4-7.9-8.8-4.9ZM12 8.1c0-2.4-1-4-2.4-5.2M12.1 6.4C12.2 3.6 14.3 2 17.6 2c-.1 2.9-2 4.5-5.5 4.4Z"/></svg>
+                  <span>Вопросы к питанию</span>
+                </label>
+                <label class="choice">
+                  <input name="obstacles" type="checkbox" value="results">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6.5 15.4l4.7-5 3.4 3.1L21 6.6M16.4 6.6H21v4.6"/></svg>
+                  <span>Не вижу результата</span>
+                </label>
+                <label class="choice">
+                  <input name="obstacles" type="checkbox" value="time">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 6.5V12l4 2.7"/></svg>
+                  <span>Мало времени</span>
+                </label>
+                <label class="choice">
+                  <input name="obstacles" type="checkbox" value="support">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.3 11.6C-.5 4.8 7.6.1 12 6.1 16.4.1 24.5 4.8 20.7 11.6M5.3 14.6 12 21l6.7-6.4"/><path d="M3.5 12.3h5l1.8-3.1 3 6.1 1.9-3h5.3"/></svg>
+                  <span>Не хватает поддержки</span>
+                </label>
+                <label class="choice">
+                  <input name="obstacles" type="checkbox" value="other">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path stroke-width="2.3" d="M7.5 12h.01M12 12h.01M16.5 12h.01"/></svg>
+                  <span>Другое</span>
+                </label>
+                <label class="extra" hidden>Расскажите подробнее<input name="otherObstacle" type="text" maxlength="160" required disabled></label>
+              </fieldset>
+            </div>
             <label>Работали ли вы с тренером или наставником?
               <select name="experience" required>
                 <option value="">Выберите ответ</option>

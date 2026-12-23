@@ -53,11 +53,21 @@
     }
   }
 
+  function syncChoices(group) {
+    const count = group.querySelectorAll('input:checked').length;
+    group.querySelector('output').value = 'Выбрано ' + count;
+    const extra = group.querySelector('.extra');
+    extra.hidden = !group.querySelector('[value="other"]').checked;
+    extra.querySelector('input').disabled = extra.hidden;
+  }
+
   function showStep(index) {
     step = index;
     clearError();
     setPlan();
     steps.forEach((s,i) => {s.hidden = i !== index;});
+    const choices = steps[index].querySelector('.choices');
+    if (choices) syncChoices(choices);
     change.hidden = index === 0;
     back.hidden = index === 0;
     get('.receipt').hidden = true;
@@ -74,10 +84,6 @@
     if (busy) { dialog.showModal(); return; }
     if (complete) {
       form.reset();
-      form.querySelectorAll('.extra').forEach(label => {
-        label.hidden = true;
-        label.querySelector('input').disabled = true;
-      });
       complete = false;
     }
     if (plan) fields.plan.value = plan;
@@ -96,11 +102,10 @@
   form.addEventListener('input', clearError);
   form.addEventListener('change', ({target}) => {
     if (target.name === 'plan') setPlan();
-    if (target.value !== 'other') return;
-    const label = target.closest('fieldset').querySelector('.extra');
-    label.hidden = !target.checked;
-    label.querySelector('input').disabled = label.hidden;
-    if (target.checked) label.querySelector('input').focus();
+    const choices = target.closest('.choices');
+    if (!choices || target.type !== 'checkbox') return;
+    syncChoices(choices);
+    if (target.value === 'other' && target.checked) choices.querySelector('.extra input').focus();
   });
 
   function invalid(field, message) {
