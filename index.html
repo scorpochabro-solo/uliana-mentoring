@@ -7,16 +7,17 @@
   <meta name="description" content="Индивидуальное сопровождение Ульяны Гойхман. Силовые тренировки, питание, повседневная активность и восстановление с учётом ваших целей и графика.">
   <meta name="theme-color" content="#141311">
   <link rel="icon" href="assets/ug.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="horizon.js?v=3"></script>
   <script defer src="motion.js?v=5"></script>
   <script defer src="sculpture.js"></script>
   <script defer src="liquid.js"></script>
   <script defer src="editorial.js?v=4"></script>
   <script defer src="main.js"></script>
+  <script defer src="application.js?v=6"></script>
 </head>
 <body>
-  <a class="skip" href="#format">Перейти к формату работы</a>
+  <a class="skip" href="#prices">Перейти к форматам и ценам</a>
   <header class="masthead">
     <a class="brand" href="#mentoring" aria-label="Ульяна Гойхман — в начало">
       <img src="assets/ug.svg" width="64" height="50" alt="">
@@ -24,9 +25,10 @@
     <nav id="navigation" aria-label="Основная навигация">
       <a href="#mentoring" aria-current="location">Менторинг</a>
       <a href="#about">Обо мне</a>
-      <a href="#format">Формат</a>
+      <a href="#format">Программа</a>
+      <a href="#prices">Стоимость</a>
       <a href="#faq">Вопросы</a>
-      <a href="#contact">Контакты</a>
+      <a href="#contact">Анкета</a>
     </nav>
     <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">
       <span>Меню</span><i aria-hidden="true"></i>
@@ -48,7 +50,7 @@
               <p class="label">Онлайн-менторинг</p>
               <h1>Ульяна<br>Гойхман</h1>
               <p class="lead">Помогаю женщинам выстроить питание и&nbsp;тренировки под свой ритм жизни.</p>
-              <a class="action" href="#contact">Записаться на менторинг
+              <a class="action" href="#prices">Записаться на менторинг
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
               </a>
             </div>
@@ -135,13 +137,13 @@
     <section id="format" class="method section-pad">
       <div class="columns opening">
         <div class="section-head reveal">
-          <p class="label">Формат работы</p>
+          <p class="label">Программа менторинга</p>
           <h2>Один<br>на один</h2>
         </div>
         <div class="prose reveal">
           <p>Сначала мы созваниваемся. Вы рассказываете, чего хотите добиться, что уже пробовали и&nbsp;где стало трудно. Вместе намечаем план.</p>
-          <p>Дальше я сопровождаю вас онлайн. С моей стороны — поддержка и&nbsp;внимание к&nbsp;деталям. С&nbsp;вашей — готовность выполнять то, о&nbsp;чём мы договорились.</p>
-          <a class="action" href="#contact">Обсудить свою цель
+          <p>Можно начать с одной консультации, поработать со мной над питанием или выбрать полное сопровождение. Вот как устроена работа по полной программе.</p>
+          <a class="action" href="#prices">Форматы и стоимость
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
           </a>
         </div>
@@ -189,6 +191,79 @@
         </div>
       </div>
     </section>
+    <section id="prices" class="prices section-pad" aria-labelledby="prices-title">
+      <h2 class="reveal" id="prices-title">Форматы и стоимость</h2>
+      <div class="plans">
+        <article class="plan reveal">
+          <div class="obj"><img src="assets/art/compass.webp" width="650" height="650" loading="lazy" alt=""></div>
+          <div class="plan-info">
+            <h3>Консультация</h3>
+            <p class="value">5 000 ₽ <small>за встречу</small></p>
+          </div>
+          <p>Если хотите понять, с чего начать, и&nbsp;дальше действовать самостоятельно.</p>
+          <details>
+            <summary>Что входит</summary>
+            <ul>
+              <li>Разберём питание, режим дня и прошлый опыт.</li>
+              <li>Определим ближайшую и долгосрочную цели.</li>
+              <li>Составим план первых шагов с учётом вашего графика.</li>
+              <li>На встрече отвечу на ваши вопросы.</li>
+            </ul>
+          </details>
+          <button type="button" class="action" data-plan="consultation" aria-haspopup="dialog" aria-label="Выбрать формат — консультация">Выбрать формат</button>
+        </article>
+        <article class="plan reveal">
+          <div class="obj"><img src="assets/art/pear.webp" width="650" height="650" loading="lazy" alt=""></div>
+          <div class="plan-info">
+            <h3>Сопровождение по питанию</h3>
+            <p class="value">15 000 ₽ <small>в месяц</small></p>
+          </div>
+          <p>Если хотите наладить питание и найти рацион, которого легко придерживаться.</p>
+          <details>
+            <summary>Что входит</summary>
+            <ul>
+              <li>Разберём, что вы уже пробовали и где возникали сложности.</li>
+              <li>Подберём питание под ваши вкусы и распорядок дня.</li>
+              <li>Каждую неделю будем оценивать результат и при необходимости менять рацион.</li>
+              <li>Я буду на связи, чтобы отвечать на вопросы и поддерживать вас.</li>
+            </ul>
+          </details>
+          <button type="button" class="action" data-plan="nutrition" aria-haspopup="dialog" aria-label="Выбрать формат — сопровождение по питанию">Выбрать формат</button>
+        </article>
+        <article class="plan reveal">
+          <div class="obj"><img src="assets/art/trinity.webp" width="650" height="650" loading="lazy" alt=""></div>
+          <div class="plan-info">
+            <h3>Полное сопровождение</h3>
+            <p class="value">25 000 ₽ <small>в месяц</small></p>
+          </div>
+          <p>Если хотите вместе со мной выстроить питание, тренировки и восстановление.</p>
+          <details>
+            <summary>Что входит</summary>
+            <ul>
+              <li>Составлю персональный план питания и буду его корректировать.</li>
+              <li>Подберём тренировки под вашу цель и возможности.</li>
+              <li>По видео разберу технику и помогу подобрать нагрузку.</li>
+              <li>Будем следить за активностью, сном и восстановлением.</li>
+              <li>Останусь на связи на протяжении всего сопровождения.</li>
+            </ul>
+          </details>
+          <button type="button" class="action" data-plan="full" aria-haspopup="dialog" aria-label="Выбрать формат — полное сопровождение на месяц">Выбрать формат</button>
+        </article>
+      </div>
+      <article class="quarter reveal">
+        <div class="gold-number" aria-hidden="true">
+          <img src="assets/art/three.webp" width="920" height="920" loading="lazy" alt="">
+          <i></i><i></i><i></i>
+        </div>
+        <div class="quarter-info">
+          <p class="label">Специальное предложение</p>
+          <h3>Полное сопровождение<br>на три месяца</h3>
+          <p class="value">50 000 ₽ <small>вместо 75 000 ₽</small></p>
+          <p>Три месяца по цене двух. Вы экономите 25&nbsp;000&nbsp;₽.</p>
+          <button type="button" class="action" data-plan="quarter" aria-haspopup="dialog">Выбрать три месяца</button>
+        </div>
+      </article>
+    </section>
     <section id="faq" class="faq columns section-pad">
       <div class="section-head reveal">
         <p class="label">До старта</p>
@@ -197,7 +272,7 @@
       <div class="rows questions">
         <details>
           <summary>Можно выбрать только питание или&nbsp;тренировки?</summary>
-          <p>Сейчас я беру только на комплексное сопровождение. Мы работаем одновременно с питанием, тренировками и тем, как устроена ваша жизнь за пределами зала.</p>
+          <p>По питанию есть отдельное сопровождение за 15&nbsp;000&nbsp;₽ в месяц. С тренировками я работаю в рамках полной программы. Если хотите разобрать отдельный вопрос, начните с <a href="#prices">консультации</a>.</p>
         </details>
         <details>
           <summary>Кого вы берёте на менторинг?</summary>
@@ -205,11 +280,11 @@
         </details>
         <details>
           <summary>А если я никогда не была в&nbsp;зале?</summary>
-          <p>Давайте обсудим это до начала работы. Если у вас нет опыта занятий в зале и вы совсем не планируете туда ходить, скорее всего, мой формат вам не подойдёт.</p>
+          <p>Для консультации и работы над питанием опыт занятий в зале не нужен. Если хотите полное сопровождение, обсудим, с чего начать и готовы ли вы ходить в зал.</p>
         </details>
         <details>
           <summary>Есть ли свободные места?</summary>
-          <p>Обычно удаётся найти одно-два места. <a href="#contact">Напишите мне в директ</a>, чтобы уточнить. Сначала пообщаемся, и я честно скажу, смогу ли вам помочь.</p>
+          <p><a href="#contact">Заполните анкету</a> и укажите, когда хотите начать. Я свяжусь с вами и подскажу ближайшие свободные даты.</p>
         </details>
       </div>
     </section>
@@ -233,15 +308,137 @@
         </div>
         <div class="reveal">
           <p class="label">Запись на менторинг</p>
-          <h2>Начнём<br>с разговора</h2>
-          <p>Напишите мне в директ, чего вы хотите достичь. Обсудим вашу цель и&nbsp;поймём, подходим ли мы друг другу.</p>
-          <a class="action" href="https://ig.me/m/ulianagoykhman" target="_blank" rel="noopener noreferrer">Написать в Instagram
+          <h2>Начнём<br>с вас</h2>
+          <p>Расскажите о&nbsp;себе и&nbsp;своей цели. Я&nbsp;лично прочитаю ваши ответы и&nbsp;свяжусь с&nbsp;вами, чтобы обсудить формат работы.</p>
+          <button class="action" type="button" id="start-intake" aria-haspopup="dialog">Заполнить анкету
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg>
-          </a>
+          </button>
+          <noscript><p>Чтобы заполнить анкету, включите JavaScript в браузере.</p></noscript>
         </div>
       </section>
     </div>
   </main>
+  <dialog id="application" aria-labelledby="step-title" aria-describedby="step-index">
+    <form id="intake" method="dialog" novalidate data-endpoint="https://s2k.studio/api/uliana/apply" data-origin="https://scorpochabro-solo.github.io">
+      <div class="form-art" aria-hidden="true">
+        <img alt="" class="floating-art">
+      </div>
+      <div class="sheet">
+        <div class="form-bar">
+          <span id="step-index" aria-live="polite"></span>
+          <button class="dismiss" type="button">Закрыть</button>
+        </div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <div class="sheet-content">
+          <p id="preview-note" hidden>Предпросмотр анкеты. Ответы останутся в этом окне, отправка доступна только на сайте.</p>
+          <button type="button" id="change-plan" hidden><span></span><u>Изменить</u></button>
+          <h2 id="step-title" tabindex="-1">Выберите формат</h2>
+          <section class="step" data-title="Выберите формат">
+            <p>Работаю с женщинами от 18 лет. Во время беременности и на этапе её планирования на сопровождение не беру.</p>
+            <fieldset class="plan-picker">
+              <legend class="sr">Формат работы</legend>
+              <label><input type="radio" name="plan" value="consultation" required><span>Консультация<small>Одна встреча</small></span><b>5 000 ₽</b></label>
+              <label><input type="radio" name="plan" value="nutrition" required><span>Сопровождение по питанию<small>Месяц</small></span><b>15 000 ₽</b></label>
+              <label><input type="radio" name="plan" value="full" required><span>Полное сопровождение<small>Месяц</small></span><b>25 000 ₽</b></label>
+              <label><input type="radio" name="plan" value="quarter" required><span>Полное сопровождение<small>Три месяца</small></span><b>50 000 ₽</b></label>
+            </fieldset>
+          </section>
+          <section class="step" data-title="О вас" hidden>
+            <p class="eligibility">Для женщин от 18 лет. Во время беременности и на этапе её планирования на сопровождение не беру.</p>
+            <div class="identity">
+              <label>Как вас зовут?<input name="name" type="text" autocomplete="given-name" placeholder="Ваше имя" required maxlength="70"></label>
+              <label>Возраст<input name="age" type="number" min="18" max="120" inputmode="numeric" placeholder="18+" required></label>
+            </div>
+            <fieldset class="choices">
+              <legend>Чего вы хотите достичь? <small>Можно выбрать несколько</small></legend>
+              <label><input name="goals" type="checkbox" value="lose">Снизить вес</label>
+              <label><input name="goals" type="checkbox" value="gain">Набрать мышечную массу</label>
+              <label><input name="goals" type="checkbox" value="shape">Улучшить форму</label>
+              <label><input name="goals" type="checkbox" value="nutrition">Наладить питание</label>
+              <label><input name="goals" type="checkbox" value="routine">Выстроить режим</label>
+              <label><input name="goals" type="checkbox" value="energy">Чувствовать себя лучше</label>
+              <label><input name="goals" type="checkbox" value="other">Своя цель</label>
+              <label class="extra" hidden>Опишите цель<input type="text" name="otherGoal" maxlength="160" required disabled></label>
+            </fieldset>
+          </section>
+          <section class="step" data-title="Ваш опыт" hidden>
+            <label data-for="consultation">Какой вопрос хотите разобрать на встрече?
+              <textarea name="question" maxlength="350" rows="2" placeholder="Что для вас сейчас важнее всего?" required></textarea>
+            </label>
+            <label data-for="nutrition">Что хотите изменить в питании?
+              <textarea name="diet" maxlength="350" rows="2" placeholder="Например, найти время на обед в рабочие дни" required></textarea>
+            </label>
+            <label data-for="full quarter">Какой у вас опыт тренировок?
+              <select name="workouts" required>
+                <option value="">Выберите ответ</option>
+                <option value="new">Никогда не тренировалась</option>
+                <option value="home">Занимаюсь дома</option>
+                <option value="past">Раньше занималась в зале</option>
+                <option value="gym">Регулярно занимаюсь в зале</option>
+                <option value="sport">Есть серьёзный спортивный опыт</option>
+              </select>
+            </label>
+            <label data-for="full quarter">Сколько раз в неделю готовы тренироваться?
+              <select name="frequency" required>
+                <option value="">Выберите ответ</option>
+                <option value="few">1–2 раза</option>
+                <option value="three">3 раза</option>
+                <option value="often">4 раза и больше</option>
+                <option value="together">Хочу подобрать режим вместе</option>
+              </select>
+            </label>
+            <fieldset class="choices">
+              <legend>Что мешает двигаться к цели? <small>Можно выбрать несколько</small></legend>
+              <label><input name="obstacles" type="checkbox" value="consistency">Сложно соблюдать режим</label>
+              <label><input name="obstacles" type="checkbox" value="food">Вопросы к питанию</label>
+              <label><input name="obstacles" type="checkbox" value="results">Не вижу результата</label>
+              <label><input name="obstacles" type="checkbox" value="time">Мало времени</label>
+              <label><input name="obstacles" type="checkbox" value="support">Не хватает поддержки</label>
+              <label><input name="obstacles" type="checkbox" value="other">Другое</label>
+              <label class="extra" hidden>Расскажите подробнее<input name="otherObstacle" type="text" maxlength="160" required disabled></label>
+            </fieldset>
+            <label>Работали ли вы с тренером или наставником?
+              <select name="experience" required>
+                <option value="">Выберите ответ</option>
+                <option value="online">Да, онлайн</option>
+                <option value="offline">Да, очно</option>
+                <option value="both">Да, в обоих форматах</option>
+                <option value="no">Нет</option>
+              </select>
+            </label>
+          </section>
+          <section class="step" data-title="Для связи" hidden>
+            <label>Почему вы хотите работать со мной? <small>Необязательно</small>
+              <textarea name="reason" maxlength="350" rows="2" placeholder="Расскажите в нескольких словах"></textarea>
+            </label>
+            <label>Когда вы готовы начать?
+              <select name="start" required>
+                <option value="">Выберите ответ</option>
+                <option value="now">В ближайшие дни</option>
+                <option value="month">В течение месяца</option>
+                <option value="later">Сначала хочу узнать подробности</option>
+              </select>
+            </label>
+            <label>Ваш Telegram или телефон
+              <input name="contact" type="text" required autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="40" placeholder="@username или +7 900 000 00 00">
+            </label>
+            <label class="accept"><input type="checkbox" name="consent" required><span>Согласна передать ответы и контакт Ульяне Гойхман через Telegram для обсуждения заявки.</span></label>
+            <label hidden>Сайт<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+            <p class="note">Не указывайте медицинские сведения. Отправка анкеты не требует оплаты.</p>
+          </section>
+          <p id="form-alert" role="alert"></p>
+          <div class="form-actions">
+            <button type="button" class="prev-step">Назад</button>
+            <button type="submit" class="advance">Далее</button>
+          </div>
+          <div class="receipt" hidden>
+            <p>Спасибо! Я получила ваши ответы и свяжусь с вами, чтобы обсудить следующий шаг.</p>
+            <button type="button" class="dismiss action">Вернуться на сайт</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>
   <footer>
     <a class="brand" href="#mentoring" aria-label="Ульяна Гойхман — в начало"><img src="assets/ug.svg" width="64" height="50" alt=""></a>
     <a class="handle" href="https://www.instagram.com/ulianagoykhman/" target="_blank" rel="noopener noreferrer">@ulianagoykhman</a>
